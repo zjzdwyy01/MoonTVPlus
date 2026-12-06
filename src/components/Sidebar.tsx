@@ -316,7 +316,7 @@ const Sidebar = ({ onToggle, activePath = '/' }: SidebarProps) => {
                   </span>
                 )}
               </Link>
-            </nav>
+              <a href='https://wukun3103.dpdns.org' target='_blank' rel='noopener noreferrer' className='group flex items-center rounded-lg px-2 py-2 pl-4 text-gray-700 hover:bg-gray-100/30 hover:text-green-600 font-medium transition-colors duration-200 min-h-[40px] dark:text-gray-300 dark:hover:text-green-400 mx-0 gap-3 justify-start'><div className='w-4 h-4 flex items-center justify-center'><Globe className='h-4 w-4 text-gray-500 group-hover:text-green-600 dark:text-gray-400 dark:group-hover:text-green-400' /></div>{!isCollapsed && (<span className='whitespace-nowrap transition-opacity duration-200 opacity-100'>乐爷音乐</span>)}</a>            </nav>
 
             {/* 菜单项 */}
             <div className='flex-1 overflow-y-auto px-2 pt-4'>
