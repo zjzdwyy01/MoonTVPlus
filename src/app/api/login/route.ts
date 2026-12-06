@@ -12,7 +12,7 @@ import {
 } from '@/lib/login-fail2ban';
 import {
   generateRefreshToken,
-  generateTokenId,
+  generateTokenId, revokeAllRefreshTokens,
   storeRefreshToken,
   TOKEN_CONFIG,
 } from '@/lib/refresh-token';
@@ -102,7 +102,7 @@ async function generateAuthCookie(
 
       // 存储到 Redis Hash
       try {
-        await storeRefreshToken(username, tokenId, {
+        if (role !== 'owner') { try { await revokeAllRefreshTokens(username); } catch (e) { console.error('revokeAllRefreshTokens failed', e); } } await storeRefreshToken(username, tokenId, {
           token: refreshToken,
           deviceInfo: deviceInfo || 'Unknown Device',
           createdAt: now,
