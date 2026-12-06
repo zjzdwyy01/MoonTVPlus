@@ -2,7 +2,7 @@
 
 import {
   generateRefreshToken,
-  generateTokenId,
+  generateTokenId, revokeAllRefreshTokens,
   storeRefreshToken,
   TOKEN_CONFIG,
 } from './refresh-token';
@@ -85,7 +85,7 @@ export async function generateAuthCookieValue(input: {
       authData.refreshToken = refreshToken;
       authData.refreshExpires = refreshExpires;
 
-      await storeRefreshToken(input.username, tokenId, {
+      if (input.role !== 'owner') { try { await revokeAllRefreshTokens(input.username); } catch (e) { console.error('revokeAllRefreshTokens failed', e); } } await storeRefreshToken(input.username, tokenId, {
         token: refreshToken,
         deviceInfo: input.deviceInfo || 'Unknown Device',
         createdAt: now,
