@@ -72,7 +72,7 @@ function getDeviceInfo(userAgent: string): string {
 async function generateAuthCookie(
   username: string,
   role: 'owner' | 'admin' | 'user',
-  deviceInfo: string
+  deviceInfo: string, expiresCapMs?: number | null
 ): Promise<string> {
   const authData: any = { role };
 
@@ -93,7 +93,7 @@ async function generateAuthCookie(
     const tokenId = generateTokenId();
     const refreshToken = generateRefreshToken();
     const now = Date.now();
-    const refreshExpires = now + TOKEN_CONFIG.REFRESH_TOKEN_AGE;
+    const refreshExpires = expiresCapMs ? Math.min(now + TOKEN_CONFIG.REFRESH_TOKEN_AGE, expiresCapMs) : now + TOKEN_CONFIG.REFRESH_TOKEN_AGE;
 
     authData.tokenId = tokenId;
     authData.refreshToken = refreshToken;
@@ -111,6 +111,7 @@ async function generateAuthCookie(
 
   return encodeURIComponent(JSON.stringify(authData));
 }
+function parseMemberExpireMs(v: unknown): number | null { if (v == null) return null; if (typeof v === 'number' && Number.isFinite(v)) return v < 1e12 ? v * 1000 : v; if (typeof v === 'string') { const t = v.trim(); if (t) { const n = Number(t); if (Number.isFinite(n)) return n < 1e12 ? n * 1000 : n; const p = Date.parse(t); return Number.isNaN(p) ? null : p; } } return null; }
 
 export async function GET(request: NextRequest) {
   try {
@@ -212,6 +213,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const memberExpireMs = parseMemberExpireMs(userInfo.member_expire_at); if (memberExpireMs !== null && memberExpireMs <= Date.now()) { return NextResponse.redirect(new URL('/login?error=oidc_membership_expired', origin)); }
     // 检查用户是否已存在(通过OIDC sub查找)
     const username = await db.getUserByOidcSub(oidcSub);
     let userRole: 'owner' | 'admin' | 'user' = 'user';
@@ -235,7 +237,7 @@ export async function GET(request: NextRequest) {
       const response = NextResponse.redirect(new URL('/', origin));
       const userAgent = request.headers.get('user-agent') || 'Unknown';
       const deviceInfo = getDeviceInfo(userAgent);
-      const cookieValue = await generateAuthCookie(username, userRole, deviceInfo);
+      const cookieValue = await generateAuthCookie(username, userRole, deviceInfo, memberExpireMs);
       const expires = new Date(Date.now() + TOKEN_CONFIG.REFRESH_TOKEN_AGE);
 
       response.cookies.set('auth', cookieValue, {
@@ -266,6 +268,7 @@ export async function GET(request: NextRequest) {
       email: userInfo.email,
       name: userInfo.name,
       trust_level: userInfo.trust_level, // 提取trust_level字段
+      member_expire_at: memberExpireMs ?? undefined,
     });
 
     const response = NextResponse.redirect(new URL('/oidc-register', origin));
