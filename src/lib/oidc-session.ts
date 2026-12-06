@@ -4,7 +4,7 @@ export interface OidcSession {
   sub: string;
   email?: string;
   name?: string;
-  trust_level?: number;
+  trust_level?: number; member_expire_at?: number;
   timestamp: number;
 }
 
@@ -15,14 +15,14 @@ function buildSignedPayload(session: {
   sub: string;
   email?: string;
   name?: string;
-  trust_level?: number;
+  trust_level?: number; member_expire_at?: number;
   timestamp: number;
 }): string {
   return JSON.stringify({
     sub: session.sub,
     email: session.email,
     name: session.name,
-    trust_level: session.trust_level,
+    trust_level: session.trust_level, member_expire_at: session.member_expire_at,
     timestamp: session.timestamp,
   });
 }
@@ -111,7 +111,7 @@ export async function verifyOidcSession(
     return null;
   }
 
-  const { sub, email, name, trust_level, timestamp, signature } = parsed;
+  const { sub, email, name, trust_level, member_expire_at, timestamp, signature } = parsed;
 
   if (
     typeof sub !== 'string' ||
@@ -122,7 +122,7 @@ export async function verifyOidcSession(
   }
 
   const isValid = await verifySignature(
-    buildSignedPayload({ sub, email, name, trust_level, timestamp }),
+    buildSignedPayload({ sub, email, name, trust_level, member_expire_at, timestamp }),
     secret,
     signature
   );
@@ -131,5 +131,5 @@ export async function verifyOidcSession(
     return null;
   }
 
-  return { sub, email, name, trust_level, timestamp };
+  return { sub, email, name, trust_level, member_expire_at, timestamp };
 }
