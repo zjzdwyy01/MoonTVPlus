@@ -46,7 +46,7 @@ const MobileHeader = ({ showBackButton = false }: MobileHeaderProps) => {
 
         {/* 右侧按钮 */}
         <div className='flex items-center gap-2'>
-          <ThemeToggle />
+          <a href='https://wukun3103.dpdns.org' target='_blank' rel='noopener noreferrer' className='text-sm font-semibold text-green-600 whitespace-nowrap'>乐爷音乐</a>          <ThemeToggle />
           <UserMenu />
           <UpdateNotification />
         </div>
