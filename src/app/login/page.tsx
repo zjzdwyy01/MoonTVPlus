@@ -498,8 +498,7 @@ function LoginPageClient() {
                   className='w-full inline-flex justify-center items-center rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white/60 dark:bg-zinc-800/60 py-3 text-base font-semibold text-gray-700 dark:text-gray-200 shadow-sm transition-all duration-200 hover:bg-gray-50 dark:hover:bg-zinc-700/60'
                 >
                   {getOIDCProviderIcon(siteConfig?.OIDCButtonText || '')}
-                  {siteConfig?.OIDCButtonText || '使用OIDC登录'}</button><div className='text-center'><a href='https://wukun3103.dpdns.org/register' target='_blank' rel='noopener noreferrer' className='text-sm text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors'>没有账号？去乐爷AI音乐注册</a></div>
-              )}
+                  {siteConfig?.OIDCButtonText || '使用OIDC登录'}</button>)}<div className='text-center'><a href='https://wukun3103.dpdns.org/register' target='_blank' rel='noopener noreferrer' className='text-sm text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors'>没有账号？去乐爷AI音乐注册</a></div>
             </div>
           </div>
         )}
