@@ -72,7 +72,7 @@ function getDeviceInfo(userAgent: string): string {
 async function generateAuthCookie(
   username: string,
   role: 'owner' | 'admin' | 'user',
-  deviceInfo: string
+  deviceInfo: string, expiresCapMs?: number | null
 ): Promise<string> {
   const authData: any = { role };
 
@@ -93,7 +93,7 @@ async function generateAuthCookie(
     const tokenId = generateTokenId();
     const refreshToken = generateRefreshToken();
     const now = Date.now();
-    const refreshExpires = now + TOKEN_CONFIG.REFRESH_TOKEN_AGE;
+    const refreshExpires = expiresCapMs ? Math.min(now + TOKEN_CONFIG.REFRESH_TOKEN_AGE, expiresCapMs) : now + TOKEN_CONFIG.REFRESH_TOKEN_AGE;
 
     authData.tokenId = tokenId;
     authData.refreshToken = refreshToken;
@@ -178,6 +178,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    const memberExpireMs = oidcSession.member_expire_at; if (typeof memberExpireMs === 'number' && memberExpireMs <= Date.now()) { return NextResponse.json({ error: '会员已过期，请续费后重新登录' }, { status: 403 }); }
     // 检查是否与站长同名
     if (username === process.env.USERNAME) {
       return NextResponse.json(
@@ -221,7 +222,7 @@ export async function POST(request: NextRequest) {
       const response = NextResponse.json({ ok: true, message: '注册成功' });
       const userAgent = request.headers.get('user-agent') || 'Unknown';
       const deviceInfo = getDeviceInfo(userAgent);
-      const cookieValue = await generateAuthCookie(username, 'user', deviceInfo);
+      const cookieValue = await generateAuthCookie(username, 'user', deviceInfo, memberExpireMs);
       const expires = new Date(Date.now() + TOKEN_CONFIG.REFRESH_TOKEN_AGE);
 
       response.cookies.set('auth', cookieValue, {
