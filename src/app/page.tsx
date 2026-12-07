@@ -900,6 +900,15 @@ function HomeClient() {
                 homeBannerEnabled ? '' : 'mt-[30px]'
               }`}
             >
+              <a
+                href='https://wukun3103.dpdns.org'
+                target='_blank'
+                rel='noopener noreferrer'
+                className='px-1.5 py-1.5 text-sm font-medium text-blue-500 hover:text-blue-600 transition-colors whitespace-nowrap'
+                title='乐爷音乐'
+                >
+              乐爷音乐
+              </a>
               <button
                 onClick={handleDirectPlay}
                 className='p-1.5 rounded-lg text-blue-500 hover:text-blue-600 transition-colors'
@@ -918,15 +927,6 @@ function HomeClient() {
                   </button>
                 </Link>
               )}
-              <a
-                href='https://wukun3103.dpdns.org'
-                target='_blank'
-                rel='noopener noreferrer'
-                className='px-1.5 py-1.5 text-sm font-medium text-blue-500 hover:text-blue-600 transition-colors whitespace-nowrap'
-                title='乐爷音乐'
-                >
-              乐爷音乐
-              </a>
 
               {mangaEnabled && (
               
