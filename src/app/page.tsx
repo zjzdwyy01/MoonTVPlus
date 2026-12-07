@@ -902,7 +902,6 @@ function HomeClient() {
             >
               <a
                 href='https://wukun3103.dpdns.org'
-                target='_blank'
                 rel='noopener noreferrer'
                 className='px-1.5 py-1.5 text-sm font-medium text-blue-500 hover:text-blue-600 transition-colors whitespace-nowrap'
                 title='乐爷音乐'
