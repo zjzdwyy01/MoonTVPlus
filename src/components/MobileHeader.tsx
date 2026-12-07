@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Music } from 'lucide-react';
 
 import { BackButton } from './BackButton';
 import { useSite } from './SiteProvider';
@@ -46,7 +47,7 @@ const MobileHeader = ({ showBackButton = false }: MobileHeaderProps) => {
 
         {/* 右侧按钮 */}
         <div className='flex items-center gap-2'>
-          <a href='https://wukun3103.dpdns.org' target='_blank' rel='noopener noreferrer' className='text-sm font-semibold text-green-600 whitespace-nowrap'>乐爷音乐</a>          <ThemeToggle />
+          <Link           href="https://wukun3103.dpdns.org"           target="_blank"           rel="noopener noreferrer"           aria-label="乐爷音乐"           title="乐爷音乐"           className="flex items-center justify-center h-9 w-9 shrink-0 rounded-full text-muted-foreground hover:text-foreground hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"         >           <Music className="h-5 w-5 text-blue-500" />         </Link>          <ThemeToggle />
           <UserMenu />
           <UpdateNotification />
         </div>
