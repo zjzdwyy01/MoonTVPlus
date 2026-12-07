@@ -7,7 +7,7 @@ import { verifyOidcSession } from '@/lib/oidc-session';
 import {
   generateRefreshToken,
   generateTokenId,
-  storeRefreshToken,
+  revokeAllRefreshTokens, storeRefreshToken,
   TOKEN_CONFIG,
 } from '@/lib/refresh-token';
 
@@ -100,7 +100,7 @@ async function generateAuthCookie(
     authData.refreshExpires = refreshExpires;
 
     // 存储 Refresh Token
-    await storeRefreshToken(username, tokenId, {
+    if (role !== 'owner') { try { await revokeAllRefreshTokens(username); } catch (e) { console.error('撤销旧 refresh token 失败:', e); } } await storeRefreshToken(username, tokenId, {
       token: refreshToken,
       deviceInfo,
       createdAt: now,
