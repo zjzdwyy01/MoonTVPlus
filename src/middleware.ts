@@ -77,6 +77,9 @@ export async function middleware(request: NextRequest) {
     console.log(`Allowing page request to pass, frontend will refresh token`);
   }
 
+  
+    // Check refresh token record first
+    if (storageType !== 'localstorage' && authInfo.tokenId && authInfo.refreshToken && !(await verifyRefreshToken(authInfo.username, authInfo.tokenId, authInfo.refreshToken))) return handleAuthFailure(request, pathname);
   // Access Token 未过期，验证签名
   const isValidSignature = await verifySignature(
     authInfo.username,
@@ -90,11 +93,7 @@ export async function middleware(request: NextRequest) {
     return handleAuthFailure(request, pathname);
   }
 
-  if (storageType !== 'localstorage' && authInfo.tokenId && authInfo.refreshToken && !(await verifyRefreshToken(authInfo.username, authInfo.tokenId, authInfo.refreshToken))) { return handleAuthFailure(request, pathname); } if (isAccessTokenInvalidated(authInfo)) {
-    console.log(`Access token invalidated for ${authInfo.username}`);
-    return handleAuthFailure(request, pathname);
-  }
-
+  
   // 签名验证通过
   // 注意：Token 续期由前端负责，Middleware 不再自动刷新
   return NextResponse.next();
