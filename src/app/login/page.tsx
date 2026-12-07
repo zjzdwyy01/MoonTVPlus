@@ -114,11 +114,11 @@ function LoginPageClient() {
 
   const { siteName } = useSite();
 
-  // 处理URL中的error参数
+  const errorMessages: Record<string, string> = { oidc_membership_expired: '您的会员已到期，请续费后重新登录。', };  // 处理URL中的error参数
   useEffect(() => {
     const errorParam = searchParams.get('error');
     if (errorParam) {
-      setError(decodeURIComponent(errorParam));
+      setError(errorMessages[errorParam] ?? decodeURIComponent(errorParam));
     }
   }, [searchParams]);
 
